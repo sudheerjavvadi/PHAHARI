@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prahari.local/contracts/m5/v1/sync.schema.json",
+  "title": "M5SyncContractV1",
+  "type": "object",
+  "definitions": {
+    "RegisterDeviceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_id", "platform", "app_version"],
+      "properties": {
+        "device_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,64}$" },
+        "platform": { "type": "string", "enum": ["android", "web", "test"] },
+        "app_version": { "type": "string", "maxLength": 32 }
+      }
+    },
+    "PushEventRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op_id", "device_id", "event_id", "fixture_id", "deleted"],
+      "properties": {
+        "op_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,64}$" },
+        "device_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,64}$" },
+        "event_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+        "fixture_id": { "type": "string", "pattern": "^[a-z0-9_-]{3,64}$" },
+        "deleted": { "type": "boolean" },
+        "sync_opted_in": { "type": "boolean", "default": true }
+      }
+    },
+    "PushPreferencesRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op_id", "device_id", "consent_status", "consent_updated_at", "channel_paused", "retention_preference"],
+      "properties": {
+        "op_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,64}$" },
+        "device_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,64}$" },
+        "consent_status": { "type": "string", "enum": ["unset", "accepted", "declined", "revoked"] },
+        "consent_updated_at": { "type": ["string", "null"] },
+        "channel_paused": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sms", "email", "call"],
+          "properties": {
+            "sms": { "type": "boolean" },
+            "email": { "type": "boolean" },
+            "call": { "type": "boolean" }
+          }
+        },
+        "retention_preference": { "type": "string", "enum": ["session_only", "keep_7_days", "keep_30_days"] },
+        "sync_opted_in": { "type": "boolean", "default": true }
+      }
+    },
+    "PullChangesRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_id", "since_seq", "limit"],
+      "properties": {
+        "device_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,64}$" },
+        "since_seq": { "type": "integer", "minimum": 0 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "cursor_epoch": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    }
+  }
+}

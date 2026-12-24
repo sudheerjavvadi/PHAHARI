@@ -105,6 +105,12 @@ Debug APK path (dev-client build; requires Metro for JS bundle): `android/app/bu
 - **Library & CLI:** `cybercore` Python package + `python -m cybercore` stdin JSON CLI (no input echo), deterministic offline rules, and `LinearModelArtifact` scoring.
 - **Models & Parity:** `sms_linear_v1.json` (`290,454` B, Accuracy `0.9870`, PR-AUC `0.9831`, F1 `0.9519`) and `url_linear_v1.json` (`215,966` B, Accuracy `0.9971`, PR-AUC `0.9988`, F1 `0.9972`) with TypeScript (`android_adapter/ts/`) and Kotlin (`android_adapter/kotlin/`) offline inference adapters.
 - **Validation & Benchmarks:** `23/23` pytest tests passing (including Python-vs-TypeScript parity on 15 golden fixtures and static security/PII checks); p95 inference latency `0.313 ms` (target `<= 200 ms`). See `backend/detection-engine/README.md` and `backend/detection-engine/INTEGRATION.md`.
+
+---
+
+## M5 — Core FastAPI Backend (`backend/core/`, `backend/contracts/m5/v1/`)
+- **Demo & Real M4 Adapter:** `python scripts/demo.py` (self-test) and `python scripts/demo.py --serve` (`127.0.0.1:8000`, `/docs`). Toggle `PRAHARI_DETECTOR_MODE=cybercore_m4|demo` and `PRAHARI_SYNC_ENABLED=true|false`.
+- **Verification:** `5/5` pytest tests passing (security guards 401/413/415/422/503, replay/conflict/tombstone/3-page pull/account isolation, and live HTTP Node E2E via `backend/contracts/m5/v1/m5SyncTransport.ts`); route p95 latencies `4.296–11.640 ms` (`0` errors, `70.57 MB` peak RSS).
 | Visual & accessibility captures | **PASS (human review pending)** | **20 genuine full-size emulator captures** in `evidence/` (`01-splash.png` → `20-activity-no-matches.png`), visually inspected; fixed baseline alignment, `Not set` label, and short stack headers; live TalkBack human audit pending |
 | Merged manifest & privacy | **PASS (debug note)** | Zero sensitive SMS/call/contacts/location/camera/mic/listener permissions; `SYSTEM_ALERT_WINDOW` noted strictly in `src/debug/AndroidManifest.xml` |
 | Maestro E2E | **NOT RUN** | Maestro not installed; manual ADB/UIAutomator walkthrough executed across all P0 & P1 screens and interactive flows |

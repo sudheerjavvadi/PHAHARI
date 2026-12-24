@@ -1,0 +1,36 @@
+{
+  "concurrency": 1,
+  "peak_rss_mb": 70.57,
+  "routes": {
+    "get_healthz": {
+      "samples": 100,
+      "errors": 0,
+      "p50_ms": 2.844,
+      "p95_ms": 4.296
+    },
+    "get_capabilities": {
+      "samples": 100,
+      "errors": 0,
+      "p50_ms": 3.992,
+      "p95_ms": 9.218
+    },
+    "post_assessments_demo": {
+      "samples": 100,
+      "errors": 0,
+      "p50_ms": 4.391,
+      "p95_ms": 8.523
+    },
+    "post_assessments_m4": {
+      "samples": 100,
+      "errors": 0,
+      "p50_ms": 5.395,
+      "p95_ms": 8.256
+    },
+    "post_sync_pull": {
+      "samples": 100,
+      "errors": 0,
+      "p50_ms": 4.653,
+      "p95_ms": 11.64
+    }
+  }
+}

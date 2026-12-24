@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prahari.local/contracts/m5/v1/assessment.schema.json",
+  "title": "M5AssessmentContractV1",
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture_id"],
+      "properties": {
+        "fixture_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{3,64}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["demo", "cybercore_m4"],
+          "default": "demo"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "fixture_id",
+        "detector_mode",
+        "id",
+        "channel",
+        "source_alias",
+        "captured_at",
+        "category",
+        "risk",
+        "score",
+        "analysis_status",
+        "content_availability",
+        "findings",
+        "unavailable_checks",
+        "recommended_action",
+        "rule_version",
+        "is_demo",
+        "privacy_redacted"
+      ],
+      "properties": {
+        "contract_version": { "type": "string", "const": "m5.v1" },
+        "fixture_id": { "type": "string" },
+        "detector_mode": { "type": "string", "enum": ["demo", "cybercore_m4"] },
+        "id": { "type": "string" },
+        "channel": { "type": "string", "enum": ["sms", "email", "call"] },
+        "source_alias": { "type": "string" },
+        "captured_at": { "type": "string" },
+        "category": { "type": "string" },
+        "risk": { "type": "string", "enum": ["high", "suspicious", "low_observed_risk", "inconclusive"] },
+        "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+        "analysis_status": { "type": "string", "enum": ["complete", "partial", "failed", "unavailable"] },
+        "content_availability": { "type": "string", "enum": ["preview_only", "metadata_only", "unavailable", "restricted"] },
+        "findings": { "type": "array" },
+        "unavailable_checks": { "type": "array", "items": { "type": "string" } },
+        "recommended_action": { "type": "string" },
+        "rule_version": { "type": "string" },
+        "model_version": { "type": ["string", "null"] },
+        "is_demo": { "type": "boolean" },
+        "privacy_redacted": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}

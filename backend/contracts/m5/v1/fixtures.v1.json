@@ -1,0 +1,43 @@
+{
+  "contract_version": "m5.v1",
+  "synthetic_fixtures": {
+    "demo-sms-001": {
+      "event_id": "demo-sms-001",
+      "channel": "sms",
+      "sender_id": "+919876543210",
+      "captured_at": "2026-12-19T10:00:00Z",
+      "text": "Urgent KYC expired! Send your OTP now at https://sbi-kyc-update.xyz/login",
+      "locale_profile": "IN"
+    },
+    "demo-sms-002": {
+      "event_id": "demo-sms-002",
+      "channel": "sms",
+      "sender_id": "VM-HDFCBK",
+      "captured_at": "2026-12-19T10:05:00Z",
+      "text": "Your OTP is 482910. Never share your OTP or PIN with anyone. Bank never asks for OTP.",
+      "locale_profile": "IN"
+    },
+    "demo-email-001": {
+      "event_id": "demo-email-001",
+      "channel": "email",
+      "sender_id": "billing@alerts.example",
+      "captured_at": "2026-12-19T10:15:00Z",
+      "subject": "Account Verification",
+      "text": "Congratulations! You have won a lottery jackpot prize money.",
+      "locale_profile": "US"
+    },
+    "demo-call-001": {
+      "event_id": "demo-call-001",
+      "channel": "call",
+      "sender_id": "+14155550199",
+      "captured_at": "2026-12-19T10:35:00Z",
+      "call_metadata": {
+        "direction": "missed",
+        "duration_seconds": 0,
+        "is_known_contact": false,
+        "country_code": "US"
+      },
+      "locale_profile": "IN"
+    }
+  }
+}

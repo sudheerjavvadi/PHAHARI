@@ -1,0 +1,22 @@
+meta {
+  name: Assess Synthetic Fixture
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://127.0.0.1:8000/v1/assessments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "fixture_id": "demo-sms-001",
+    "mode": "cybercore_m4"
+  }
+}
