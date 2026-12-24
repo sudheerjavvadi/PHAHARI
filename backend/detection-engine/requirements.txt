@@ -1,0 +1,5 @@
+# Runtime dependencies for PRAHARI M4 CyberCore
+numpy>=1.26.0
+pydantic>=2.5.0
+publicsuffix2>=2.20191221
+phonenumbers>=8.13.0

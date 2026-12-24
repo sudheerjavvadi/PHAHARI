@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+release-artifacts/
+*.log
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.env.*
+coverage/
+.DS_Store

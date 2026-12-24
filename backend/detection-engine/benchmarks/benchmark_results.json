@@ -1,0 +1,20 @@
+{
+  "cold_load_ms": 22.64,
+  "samples": 100,
+  "p50_ms": 0.225,
+  "p95_ms": 0.523,
+  "p99_ms": 0.712,
+  "target_p95_ms": 200.0,
+  "p95_pass": true,
+  "process_rss_mb": 42.11,
+  "artifacts": {
+    "sms_linear_v1.json": {
+      "bytes": 290454,
+      "sha256": "e4507c489a0996df9691ce77cb302bd1de0b4996e86b5f71f16e142d133c6f66"
+    },
+    "url_linear_v1.json": {
+      "bytes": 215966,
+      "sha256": "ab3981c897b520af4d40be8109f39f016f9e0c073164341669d24d76277da146"
+    }
+  }
+}

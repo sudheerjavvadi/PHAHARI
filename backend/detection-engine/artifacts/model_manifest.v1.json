@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "sms_model": {
+    "dataset": "UCI SMS Spam Collection",
+    "source_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+    "raw_rows": 5572,
+    "dedup_rows": 5141,
+    "splits": {
+      "train": {
+        "rows": 3598,
+        "positive": 426
+      },
+      "val": {
+        "rows": 772,
+        "positive": 94
+      },
+      "test": {
+        "rows": 771,
+        "positive": 106
+      }
+    },
+    "leakage_checks": {
+      "group_overlap": 0,
+      "exact_text_overlap": 0
+    },
+    "selected_model": "linear_svc",
+    "vocab_size": 8000,
+    "artifact_sha256": "4796b03f784d0357ad01af56cca5006a39041f8abc318b63707838c0f63dda8d",
+    "artifact_bytes": 290454,
+    "test_metrics": {
+      "multinomial_nb": {
+        "accuracy": 0.9805,
+        "pr_auc": 0.9669,
+        "brier_score": 0.0173,
+        "fpr": 0.006,
+        "fnr": 0.1038,
+        "confusion_matrix": {
+          "tn": 661,
+          "fp": 4,
+          "fn": 11,
+          "tp": 95
+        },
+        "per_class": {
+          "negative": {
+            "precision": 0.9836,
+            "recall": 0.994,
+            "f1": 0.9888
+          },
+          "positive": {
+            "precision": 0.9596,
+            "recall": 0.8962,
+            "f1": 0.9268
+          }
+        },
+        "threshold": 0.75
+      },
+      "logistic_regression": {
+        "accuracy": 0.9857,
+        "pr_auc": 0.981,
+        "brier_score": 0.012,
+        "fpr": 0.006,
+        "fnr": 0.066,
+        "confusion_matrix": {
+          "tn": 661,
+          "fp": 4,
+          "fn": 7,
+          "tp": 99
+        },
+        "per_class": {
+          "negative": {
+            "precision": 0.9895,
+            "recall": 0.994,
+            "f1": 0.9917
+          },
+          "positive": {
+            "precision": 0.9612,
+            "recall": 0.934,
+            "f1": 0.9474
+          }
+        },
+        "threshold": 0.25
+      },
+      "linear_svc": {
+        "accuracy": 0.987,
+        "pr_auc": 0.9831,
+        "brier_score": 0.0111,
+        "fpr": 0.0045,
+        "fnr": 0.066,
+        "confusion_matrix": {
+          "tn": 662,
+          "fp": 3,
+          "fn": 7,
+          "tp": 99
+        },
+        "per_class": {
+          "negative": {
+            "precision": 0.9895,
+            "recall": 0.9955,
+            "f1": 0.9925
+          },
+          "positive": {
+            "precision": 0.9706,
+            "recall": 0.934,
+            "f1": 0.9519
+          }
+        },
+        "threshold": 0.25
+      }
+    }
+  },
+  "url_model": {
+    "dataset": "UCI PhiUSIIL Phishing URL Dataset (domain-grouped subsample)",
+    "source_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "raw_rows": 235795,
+    "dedup_rows": 227618,
+    "subsample_rows": 40000,
+    "splits": {
+      "train": {
+        "rows": 28508,
+        "positive": 14426
+      },
+      "val": {
+        "rows": 5605,
+        "positive": 2583
+      },
+      "test": {
+        "rows": 5887,
+        "positive": 2991
+      }
+    },
+    "leakage_checks": {
+      "domain_group_overlap": 0
+    },
+    "selected_model": "logistic_regression",
+    "vocab_size": 6000,
+    "artifact_sha256": "c3c4a74d39716848dc5a5a8614904e52740867a0551c2a9bc7a24a7667255f68",
+    "artifact_bytes": 215966,
+    "test_metrics": {
+      "logistic_regression": {
+        "accuracy": 0.9971,
+        "pr_auc": 0.9988,
+        "brier_score": 0.0033,
+        "fpr": 0.0,
+        "fnr": 0.0057,
+        "confusion_matrix": {
+          "tn": 2896,
+          "fp": 0,
+          "fn": 17,
+          "tp": 2974
+        },
+        "per_class": {
+          "negative": {
+            "precision": 0.9942,
+            "recall": 1.0,
+            "f1": 0.9971
+          },
+          "positive": {
+            "precision": 1.0,
+            "recall": 0.9943,
+            "f1": 0.9972
+          }
+        },
+        "threshold": 0.325
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prahari.local/schemas/model_artifact.v1.json",
+  "title": "CyberCoreLinearModelArtifactV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_id",
+    "model_version",
+    "task",
+    "normalization",
+    "tokenization",
+    "vocabulary",
+    "idf",
+    "weights",
+    "intercept",
+    "classes",
+    "positive_class",
+    "threshold",
+    "calibrator",
+    "sha256"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "model_id": { "type": "string" },
+    "model_version": { "type": "string" },
+    "task": { "type": "string", "enum": ["sms_spam_risk", "url_phishing_risk"] },
+    "normalization": {
+      "type": "object",
+      "required": ["unicode_form", "lowercase", "collapse_whitespace", "privacy_redact"],
+      "properties": {
+        "unicode_form": { "type": "string", "const": "NFKC" },
+        "lowercase": { "type": "boolean" },
+        "collapse_whitespace": { "type": "boolean" },
+        "privacy_redact": { "type": "boolean" }
+      }
+    },
+    "tokenization": {
+      "type": "object",
+      "required": ["word_ngram_range", "char_ngram_range", "word_pattern", "sublinear_tf", "norm"],
+      "properties": {
+        "word_ngram_range": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "char_ngram_range": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "word_pattern": { "type": "string" },
+        "sublinear_tf": { "type": "boolean" },
+        "norm": { "type": "string", "enum": ["l2", "none"] }
+      }
+    },
+    "vocabulary": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "idf": {
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "weights": {
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "intercept": { "type": "number" },
+    "classes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "positive_class": { "type": "string" },
+    "threshold": { "type": "number" },
+    "calibrator": {
+      "type": "object",
+      "required": ["platt_a", "platt_b"],
+      "properties": {
+        "platt_a": { "type": "number" },
+        "platt_b": { "type": "number" }
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

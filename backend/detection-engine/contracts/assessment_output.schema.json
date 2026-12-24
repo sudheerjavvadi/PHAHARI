@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prahari.local/schemas/assessment_output.v1.json",
+  "title": "CyberCoreAssessmentOutputV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "channel",
+    "source_alias",
+    "captured_at",
+    "category",
+    "risk",
+    "score",
+    "analysis_status",
+    "content_availability",
+    "findings",
+    "unavailable_checks",
+    "limitations",
+    "recommended_action",
+    "rule_version",
+    "model_version",
+    "ml_used",
+    "is_demo",
+    "privacy_redacted"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9_-]+$" },
+    "channel": { "type": "string", "enum": ["sms", "email", "call"] },
+    "source_alias": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "captured_at": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "banking", "payments", "delivery", "lottery", "job", "utility",
+        "authority", "invoice", "promotion", "personal", "authentication", "unknown"
+      ]
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["high", "suspicious", "low_observed_risk", "inconclusive"]
+    },
+    "score": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "analysis_status": {
+      "type": "string",
+      "enum": ["complete", "partial", "failed", "unavailable"]
+    },
+    "content_availability": {
+      "type": "string",
+      "enum": ["preview_only", "metadata_only", "unavailable", "restricted"]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "plugin", "status", "explanation"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "plugin": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["ok", "skipped", "timeout", "error", "unavailable"] },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "unavailable_checks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommended_action": { "type": "string", "minLength": 1 },
+    "rule_version": { "type": "string", "minLength": 1 },
+    "model_version": { "type": ["string", "null"] },
+    "ml_used": { "type": "boolean" },
+    "ml_raw_margin": { "type": ["number", "null"] },
+    "is_demo": { "type": "boolean", "const": false },
+    "privacy_redacted": { "type": "boolean", "const": true }
+  }
+}

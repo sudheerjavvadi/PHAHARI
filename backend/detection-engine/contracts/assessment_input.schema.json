@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prahari.local/schemas/assessment_input.v1.json",
+  "title": "CyberCoreAssessmentInputV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "channel"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["sms", "email", "call"]
+    },
+    "captured_at": {
+      "type": ["string", "null"],
+      "description": "UTC ISO 8601 timestamp"
+    },
+    "source_alias": {
+      "type": ["string", "null"],
+      "maxLength": 128
+    },
+    "text": {
+      "type": ["string", "null"],
+      "maxLength": 10000,
+      "description": "Transient message body (SMS or email text). Never echoed or persisted."
+    },
+    "subject": {
+      "type": ["string", "null"],
+      "maxLength": 512,
+      "description": "Optional email subject."
+    },
+    "sender_id": {
+      "type": ["string", "null"],
+      "maxLength": 128,
+      "description": "Optional sender header / phone / email address. Processed transiently and redacted."
+    },
+    "email_headers": {
+      "type": ["object", "null"],
+      "additionalProperties": { "type": "string" }
+    },
+    "call_metadata": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "direction": { "type": "string", "enum": ["incoming", "outgoing", "missed", "unknown"] },
+        "duration_seconds": { "type": ["integer", "null"], "minimum": 0 },
+        "is_known_contact": { "type": ["boolean", "null"] },
+        "country_code": { "type": ["string", "null"], "maxLength": 8 },
+        "user_reported_context": { "type": ["string", "null"], "maxLength": 1000 }
+      }
+    },
+    "locale_profile": {
+      "type": "string",
+      "enum": ["IN", "US", "GB", "OTHER"],
+      "default": "IN"
+    },
+    "user_paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_ml": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

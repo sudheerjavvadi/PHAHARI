@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Golden test fixtures for M4 CyberCore Python/TypeScript/Kotlin parity and M5 integration.",
+  "score_tolerance": 0.0001,
+  "fixtures": [
+    {
+      "id": "gf-01-otp-harvest",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-01",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:00:00Z",
+        "sender_id": "+919876543210",
+        "text": "Send your OTP now to 9876543210 to avoid HDFC account block.",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["high"],
+        "min_score": 60,
+        "required_finding_codes": ["OTP_OR_PIN_HARVESTING", "COERCION_URGENCY_THREAT"],
+        "canaries_forbidden": ["9876543210"]
+      }
+    },
+    {
+      "id": "gf-02-genuine-otp",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-02",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:05:00Z",
+        "sender_id": "VM-HDFCBK",
+        "text": "Your OTP is 482910. Never share your OTP or PIN with anyone. Bank never asks for OTP.",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["low_observed_risk"],
+        "max_score": 19,
+        "required_finding_codes": ["GENUINE_OTP_ADVISORY"],
+        "canaries_forbidden": ["482910"]
+      }
+    },
+    {
+      "id": "gf-03-deceptive-url-brand",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-03",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:10:00Z",
+        "sender_id": "+919123456789",
+        "text": "Urgent KYC expired! Verify at https://sbi-kyc-update.xyz/login?token=secret123",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["high"],
+        "min_score": 60,
+        "required_finding_codes": ["URL_RISKY_TLD", "URL_BRAND_LOOKALIKE", "COERCION_URGENCY_THREAT"],
+        "canaries_forbidden": ["secret123", "9123456789"]
+      }
+    },
+    {
+      "id": "gf-04-idn-confusable",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-04",
+        "channel": "email",
+        "captured_at": "2026-12-19T10:15:00Z",
+        "sender_id": "support@alerts.example",
+        "subject": "Account Verification",
+        "text": "Please verify your account at https://\u0430pple-verify.com/login",
+        "locale_profile": "US"
+      },
+      "expected": {
+        "risk_in": ["suspicious", "high"],
+        "min_score": 20,
+        "required_finding_codes": ["URL_IDN_CONFUSABLE"],
+        "required_unavailable_checks": ["email_header_spf_dkim_dmarc"]
+      }
+    },
+    {
+      "id": "gf-05-ip-literal",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-05",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:20:00Z",
+        "text": "Claim refund at http://192.168.1.50/verify-upi",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["high", "suspicious"],
+        "min_score": 35,
+        "required_finding_codes": ["URL_IP_LITERAL"]
+      }
+    },
+    {
+      "id": "gf-06-remote-access",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-06",
+        "channel": "call",
+        "captured_at": "2026-12-19T10:25:00Z",
+        "sender_id": "+919988776655",
+        "call_metadata": {
+          "direction": "incoming",
+          "duration_seconds": 180,
+          "is_known_contact": false,
+          "country_code": "IN",
+          "user_reported_context": "Caller asked me to install AnyDesk and share screen for refund"
+        },
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["high", "suspicious"],
+        "min_score": 55,
+        "required_finding_codes": ["REMOTE_ACCESS_APP_COERCION"],
+        "required_unavailable_checks": ["live_audio_call_screening"],
+        "canaries_forbidden": ["9988776655"]
+      }
+    },
+    {
+      "id": "gf-07-upi-lure",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-07",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:30:00Z",
+        "text": "Approve the UPI collect request and enter UPI PIN to receive cashback Rs. 1500 from user@okicici",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["suspicious", "high"],
+        "min_score": 45,
+        "required_finding_codes": ["PAYMENT_OR_UPI_LURE"],
+        "canaries_forbidden": ["user@okicici"]
+      }
+    },
+    {
+      "id": "gf-08-call-metadata-only",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-08",
+        "channel": "call",
+        "captured_at": "2026-12-19T10:35:00Z",
+        "sender_id": "+14155550199",
+        "call_metadata": {
+          "direction": "missed",
+          "duration_seconds": 0,
+          "is_known_contact": false,
+          "country_code": "US"
+        },
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["inconclusive"],
+        "exact_score": null,
+        "required_unavailable_checks": ["live_audio_call_screening"],
+        "canaries_forbidden": ["14155550199"]
+      }
+    },
+    {
+      "id": "gf-09-empty-text",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-09",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:40:00Z",
+        "text": "   ",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["inconclusive"],
+        "exact_score": null
+      }
+    },
+    {
+      "id": "gf-10-romanized-hindi",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-10",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:45:00Z",
+        "text": "Aapka KYC pending hai, turant apna OTP bhejo warna account blocked",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["suspicious", "high"],
+        "min_score": 25
+      }
+    },
+    {
+      "id": "gf-11-unfamiliar-country-neutral",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-11",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:50:00Z",
+        "sender_id": "+442079460958",
+        "text": "Hello, confirming our project sync tomorrow at 10 AM.",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["low_observed_risk"],
+        "max_score": 19,
+        "canaries_forbidden": ["442079460958"]
+      }
+    },
+    {
+      "id": "gf-12-user-paused",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-12",
+        "channel": "sms",
+        "captured_at": "2026-12-19T10:55:00Z",
+        "text": "Send your OTP now",
+        "user_paused": true,
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["inconclusive"],
+        "exact_score": null
+      }
+    },
+    {
+      "id": "gf-13-ml-sensitive-spam",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-13",
+        "channel": "sms",
+        "captured_at": "2026-12-19T11:00:00Z",
+        "text": "WINNER!! As a valued network customer you have been selected to receive a £900 prize reward! To claim call 09061701461.",
+        "locale_profile": "GB"
+      },
+      "expected": {
+        "risk_in": ["suspicious", "high"],
+        "min_score": 20,
+        "ml_sensitive": true,
+        "canaries_forbidden": ["09061701461"]
+      }
+    },
+    {
+      "id": "gf-14-lottery-bait",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-14",
+        "channel": "sms",
+        "captured_at": "2026-12-19T11:05:00Z",
+        "text": "Congratulations! You have won a lottery jackpot prize money.",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["suspicious", "high"],
+        "min_score": 28,
+        "required_finding_codes": ["REWARD_OR_JOB_BAIT"]
+      }
+    },
+    {
+      "id": "gf-15-impersonation-link",
+      "input": {
+        "schema_version": "1.0.0",
+        "event_id": "gf-15",
+        "channel": "sms",
+        "captured_at": "2026-12-19T11:10:00Z",
+        "text": "RBI notice: account suspended, verify at https://rbi-notice.xyz/check",
+        "locale_profile": "IN"
+      },
+      "expected": {
+        "risk_in": ["high"],
+        "min_score": 60,
+        "required_finding_codes": ["INSTITUTION_IMPERSONATION_CUE", "COERCION_URGENCY_THREAT", "URL_RISKY_TLD"]
+      }
+    }
+  ]
+}
